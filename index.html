@@ -114,100 +114,273 @@
   footer { margin: 44px 0 30px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
   footer p { margin: 0 0 8px; }
   footer b { color: var(--ink); }
+
+  .pair figcaption .sc { display:block; font-weight:600; color: var(--muted); font-size: 12.5px; margin-top: 1px; }
+  .pair figure.ours figcaption .sc { color: var(--orange); }
+  .sc b { font-size: 15px; }
+  .ex.fail { border-color: color-mix(in srgb, var(--orange) 35%, var(--line)); }
+  .tag { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.04em; padding:2px 8px; border-radius:99px; margin-left:6px; vertical-align:1px; }
+  .tag.ok { background: color-mix(in srgb, var(--teal) 18%, transparent); color: var(--teal); }
+  .tag.bad { background: color-mix(in srgb, var(--orange) 18%, transparent); color: var(--orange); }
+  .score-box { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--purple); border-radius: 12px; padding: 14px 16px; margin: 18px 0 0; font-size: 16px; }
+  .score-box h3 { margin: 0 0 6px; font-size: 18px; color: var(--purple); }
+  .score-box p { margin: 6px 0 0; }
+  .scale { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; font-size:14px; }
+  .scale span { padding:3px 10px; border-radius:99px; background: var(--chip); }
+  .sub { color: var(--muted); font-size: 16px; margin: -6px 0 14px; }
+  .noaudio { font-size: 14px; color: var(--muted); background: var(--chip); border-radius: 8px; padding: 9px 12px; }
+  footer ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+  footer li { margin: 2px 0; }
+  footer a { color: inherit; }
 </style>
 </head>
 <body>
 <div class="wrap">
-
 <header>
   <p class="kicker">M.Tech project · IEOR, IIT Bombay</p>
   <h1>Hear a sound, see the scene</h1>
   <p class="lead">Our model listens to a 10-second sound clip and lets Stable Diffusion 3.5 draw the scene, with no written caption in between.</p>
   <div class="howto">
     <span aria-hidden="true">🎧</span>
-    <span><b>Try it:</b> press play, then compare the two pictures. The left one was drawn from the written caption; the right one from the <b>sound alone</b>.</span>
+    <span><b>Try it:</b> press play, then compare the two pictures. The left one was drawn from the written caption; the right one from the <b>sound alone</b>. Each picture has a match score, explained below.</span>
   </div>
   <div class="rule"></div>
 </header>
+<section class="score-box" id="score">
+  <h3>What is the match score?</h3>
+  <p>An AI model called CLIP looks at a picture and the written caption of the clip, and rates how well the two match. <b>Higher means a better match.</b> It is the same CLIP score as in our results.</p>
+  <div class="scale"><span>25+ strong match</span><span>about 20 decent</span><span>below 15 poor</span><span>wrong sound: about 14 on average</span></div>
+  <p class="small" style="margin-top:10px">Compare the two scores within one example. Across examples the numbers also depend on the caption itself: a caption that describes sounds (“beeping can be heard”) scores lower even for a perfect picture.</p>
+</section>
 
-<h2>Examples</h2>
-<!-- EDIT: put the matching clips in audio/ as ex1.mp3 ... ex6.mp3 (see README.md) -->
+<h2>Good matches</h2>
+<p class="sub">New sounds the model never saw in training.</p>
 <section class="examples">
-
   <article class="ex">
-    <div class="num">EXAMPLE 1</div>
-    <p class="cap">“Music, choir, and ticking sounds are heard.”</p>
-    <audio controls preload="none" src="audio/ex1.mp3"></audio>
-    <div class="missing">Audio for this example will be added soon.</div>
+    <div class="num">EXAMPLE 1<span class="tag ok">GOOD MATCH</span></div>
+    <p class="cap">“An audience is at a chamber concert.”</p>
+    <audio controls preload="none" src="audio/good_00585.mp3"></audio>
+    <div class="missing">Audio could not be loaded.</div>
     <div class="pair">
-      <figure><img src="images/ex1_caption.jpg" alt="Image drawn from the caption: a concert hall with a pipe organ and audience" loading="lazy"><figcaption>From the caption</figcaption></figure>
-      <figure class="ours"><img src="images/ex1_sound.jpg" alt="Image drawn from the sound: musicians playing string instruments" loading="lazy"><figcaption>From the sound only</figcaption></figure>
+      <figure><img src="images/good_00585_caption.jpg" alt="Image drawn from the caption: musicians playing violins" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>20.8</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/good_00585_sound.jpg" alt="Image drawn from the sound: an audience seated in a concert hall" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>28.3</b></span></figcaption></figure>
+    </div>
+    <p class="note">It hears applause in a hall and draws the audience, scoring even higher than the picture from the caption.</p>
+  </article>
+  <article class="ex">
+    <div class="num">EXAMPLE 2<span class="tag ok">GOOD MATCH</span></div>
+    <p class="cap">“Different birds and insects are singing in natural environments.”</p>
+    <audio controls preload="none" src="audio/good_00702.mp3"></audio>
+    <div class="missing">Audio could not be loaded.</div>
+    <div class="pair">
+      <figure><img src="images/good_00702_caption.jpg" alt="Image drawn from the caption: two colourful birds singing" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>29.3</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/good_00702_sound.jpg" alt="Image drawn from the sound: small birds on bare branches" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>27.5</b></span></figcaption></figure>
+    </div>
+    <p class="note">Birds in a tree, as heard. The insects are missing.</p>
+  </article>
+  <article class="ex">
+    <div class="num">EXAMPLE 3<span class="tag ok">GOOD MATCH</span></div>
+    <p class="cap">“A car door is being closed from outside the car.”</p>
+    <audio controls preload="none" src="audio/good_00929.mp3"></audio>
+    <div class="missing">Audio could not be loaded.</div>
+    <div class="pair">
+      <figure><img src="images/good_00929_caption.jpg" alt="Image drawn from the caption: an open car door" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>24.7</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/good_00929_sound.jpg" alt="Image drawn from the sound: an open car door" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>27.5</b></span></figcaption></figure>
+    </div>
+    <p class="note">Almost the same picture as the one from the caption.</p>
+  </article>
+  <article class="ex">
+    <div class="num">EXAMPLE 4<span class="tag ok">GOOD MATCH</span></div>
+    <p class="cap">“A broom is sweeping a tiled floor.”</p>
+    <audio controls preload="none" src="audio/good_00631.mp3"></audio>
+    <div class="missing">Audio could not be loaded.</div>
+    <div class="pair">
+      <figure><img src="images/good_00631_caption.jpg" alt="Image drawn from the caption: a broom on a tiled floor" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>27.7</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/good_00631_sound.jpg" alt="Image drawn from the sound: a broom on a wooden floor" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>25.5</b></span></figcaption></figure>
+    </div>
+    <p class="note">The broom is right; the floor came out as wood instead of tiles.</p>
+  </article>
+  <article class="ex">
+    <div class="num">EXAMPLE 5<span class="tag ok">GOOD MATCH</span></div>
+    <p class="cap">“A metal windchime is ringing.”</p>
+    <audio controls preload="none" src="audio/good_00668.mp3"></audio>
+    <div class="missing">Audio could not be loaded.</div>
+    <div class="pair">
+      <figure><img src="images/good_00668_caption.jpg" alt="Image drawn from the caption: a metal wind chime" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>27.9</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/good_00668_sound.jpg" alt="Image drawn from the sound: hanging wind chimes" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>25.1</b></span></figcaption></figure>
+    </div>
+    <p class="note">Wind chimes, as described.</p>
+  </article>
+  <article class="ex">
+    <div class="num">EXAMPLE 6<span class="tag ok">GOOD MATCH</span></div>
+    <p class="cap">“A big rusty metal garage door is opening with creaks and rattles.”</p>
+    <audio controls preload="none" src="audio/good_00938.mp3"></audio>
+    <div class="missing">Audio could not be loaded.</div>
+    <div class="pair">
+      <figure><img src="images/good_00938_caption.jpg" alt="Image drawn from the caption: a rusty roller garage door" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>30.3</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/good_00938_sound.jpg" alt="Image drawn from the sound: a clean grey garage door" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>24.8</b></span></figcaption></figure>
+    </div>
+    <p class="note">A garage door, but a clean new one: the rust and creaks don't come through.</p>
+  </article>
+  <article class="ex">
+    <div class="num">EXAMPLE 7<span class="tag ok">GOOD MATCH</span></div>
+    <p class="cap">“Residential street with light traffic and birds chirping.”</p>
+    <audio controls preload="none" src="audio/good_00811.mp3"></audio>
+    <div class="missing">Audio could not be loaded.</div>
+    <div class="pair">
+      <figure><img src="images/good_00811_caption.jpg" alt="Image drawn from the caption: a tree-lined street with cars and birds" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>24.4</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/good_00811_sound.jpg" alt="Image drawn from the sound: a tree-lined street with parked cars" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>24.6</b></span></figcaption></figure>
+    </div>
+    <p class="note">A quiet residential street. The birds are missing.</p>
+  </article>
+  <article class="ex">
+    <div class="num">EXAMPLE 8<span class="tag ok">GOOD MATCH</span></div>
+    <p class="cap">“Waves are rolling at a beach.”</p>
+    <audio controls preload="none" src="audio/good_00489.mp3"></audio>
+    <div class="missing">Audio could not be loaded.</div>
+    <div class="pair">
+      <figure><img src="images/good_00489_caption.jpg" alt="Image drawn from the caption: waves on a beach" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>22.8</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/good_00489_sound.jpg" alt="Image drawn from the sound: rolling waves" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>23.9</b></span></figcaption></figure>
+    </div>
+    <p class="note">Rolling waves, very close to the picture from the caption.</p>
+  </article>
+  <article class="ex">
+    <div class="num">EXAMPLE 9<span class="tag ok">GOOD MATCH</span></div>
+    <p class="cap">“A severe thunderstorm is being recorded.”</p>
+    <audio controls preload="none" src="audio/good_00664.mp3"></audio>
+    <div class="missing">Audio could not be loaded.</div>
+    <div class="pair">
+      <figure><img src="images/good_00664_caption.jpg" alt="Image drawn from the caption: dark storm clouds over fields" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>23.8</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/good_00664_sound.jpg" alt="Image drawn from the sound: storm clouds with lightning" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>23.2</b></span></figcaption></figure>
+    </div>
+    <p class="note">Storm clouds, with lightning added.</p>
+  </article>
+</section>
+
+<h2>Where it goes wrong</h2>
+<p class="sub">Clips where the picture from the sound missed. Often it hears the right <i>kind</i> of sound but picks the wrong object.</p>
+<section class="examples">
+  <article class="ex fail">
+    <div class="num">EXAMPLE 10<span class="tag bad">MISS</span></div>
+    <p class="cap">“A broom is being pushed across a concrete surface.”</p>
+    <audio controls preload="none" src="audio/fail_00449.mp3"></audio>
+    <div class="missing">Audio could not be loaded.</div>
+    <div class="pair">
+      <figure><img src="images/fail_00449_caption.jpg" alt="Image drawn from the caption: a broom on concrete" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>30.1</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/fail_00449_sound.jpg" alt="Image drawn from the sound: a hand holding a string" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>6.0</b></span></figcaption></figure>
+    </div>
+    <p class="note">A complete miss: a hand with a piece of string. Compare it with the broom on tiles above, which worked.</p>
+  </article>
+  <article class="ex fail">
+    <div class="num">EXAMPLE 11<span class="tag bad">MISS</span></div>
+    <p class="cap">“Orange juice is being made with an electric juicer.”</p>
+    <audio controls preload="none" src="audio/fail_00754.mp3"></audio>
+    <div class="missing">Audio could not be loaded.</div>
+    <div class="pair">
+      <figure><img src="images/fail_00754_caption.jpg" alt="Image drawn from the caption: oranges being juiced" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>30.6</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/fail_00754_sound.jpg" alt="Image drawn from the sound: an espresso machine" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>13.1</b></span></figcaption></figure>
+    </div>
+    <p class="note">An espresso machine: another kitchen machine with a motor, so a near miss.</p>
+  </article>
+  <article class="ex fail">
+    <div class="num">EXAMPLE 12<span class="tag bad">MISS</span></div>
+    <p class="cap">“A small brass bell is being recorded.”</p>
+    <audio controls preload="none" src="audio/fail_00909.mp3"></audio>
+    <div class="missing">Audio could not be loaded.</div>
+    <div class="pair">
+      <figure><img src="images/fail_00909_caption.jpg" alt="Image drawn from the caption: a brass bell" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>27.3</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/fail_00909_sound.jpg" alt="Image drawn from the sound: wine glasses on a table" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>10.4</b></span></figcaption></figure>
+    </div>
+    <p class="note">Clinking glasses: it heard a bright ringing tone but picked the wrong object.</p>
+  </article>
+  <article class="ex fail">
+    <div class="num">EXAMPLE 13<span class="tag bad">MISS</span></div>
+    <p class="cap">“Printing on a sheet of paper.”</p>
+    <audio controls preload="none" src="audio/fail_00700.mp3"></audio>
+    <div class="missing">Audio could not be loaded.</div>
+    <div class="pair">
+      <figure><img src="images/fail_00700_caption.jpg" alt="Image drawn from the caption: a printer with paper" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>27.4</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/fail_00700_sound.jpg" alt="Image drawn from the sound: a car engine" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>9.2</b></span></figcaption></figure>
+    </div>
+    <p class="note">A car engine: the whirring of a machine comes through, the printer does not.</p>
+  </article>
+  <article class="ex fail">
+    <div class="num">EXAMPLE 14<span class="tag bad">MISS</span></div>
+    <p class="cap">“Stones are moving around on a glass table.”</p>
+    <audio controls preload="none" src="audio/fail_00843.mp3"></audio>
+    <div class="missing">Audio could not be loaded.</div>
+    <div class="pair">
+      <figure><img src="images/fail_00843_caption.jpg" alt="Image drawn from the caption: pebbles on a glass table" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>30.4</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/fail_00843_sound.jpg" alt="Image drawn from the sound: a hand in a pile of small grains" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>13.7</b></span></figcaption></figure>
+    </div>
+    <p class="note">Small things rattling, so it drew grains; the stones and the glass are lost.</p>
+  </article>
+</section>
+
+<h2>More examples from the report</h2>
+<p class="sub">Pictures only: these clips come from YouTube, so their audio is not shared here.</p>
+<section class="examples">
+  <article class="ex">
+    <div class="num">EXAMPLE 15</div>
+    <p class="cap">“Music, choir, and ticking sounds are heard.”</p>
+    <div class="noaudio">Audio not shared: this clip comes from YouTube (AudioSet), which can't be republished.</div>
+    <div class="pair">
+      <figure><img src="images/ex1_caption.jpg" alt="Image drawn from the caption: a concert hall with a pipe organ and audience" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>21.6</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/ex1_sound.jpg" alt="Image drawn from the sound: musicians playing string instruments" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>18.7</b></span></figcaption></figure>
     </div>
     <p class="note">It hears live music; the choir and the ticking are missed.</p>
   </article>
-
   <article class="ex">
-    <div class="num">EXAMPLE 2</div>
+    <div class="num">EXAMPLE 16</div>
     <p class="cap">“A duck hunter is using a duck call in the wilderness with bird sounds in the background.”</p>
-    <audio controls preload="none" src="audio/ex2.mp3"></audio>
-    <div class="missing">Audio for this example will be added soon.</div>
+    <div class="noaudio">Audio not shared: this clip comes from YouTube (AudioSet), which can't be republished.</div>
     <div class="pair">
-      <figure><img src="images/ex2_caption.jpg" alt="Image drawn from the caption: a hunter in camouflage blowing a duck call" loading="lazy"><figcaption>From the caption</figcaption></figure>
-      <figure class="ours"><img src="images/ex2_sound.jpg" alt="Image drawn from the sound: a game bird standing on the ground" loading="lazy"><figcaption>From the sound only</figcaption></figure>
+      <figure><img src="images/ex2_caption.jpg" alt="Image drawn from the caption: a hunter in camouflage blowing a duck call" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>27.4</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/ex2_sound.jpg" alt="Image drawn from the sound: a game bird standing on the ground" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>17.6</b></span></figcaption></figure>
     </div>
     <p class="note">A duck call imitates a duck, so the clip mostly sounds like birds. The model drew the bird and missed the hunter.</p>
   </article>
-
   <article class="ex">
-    <div class="num">EXAMPLE 3</div>
+    <div class="num">EXAMPLE 17</div>
     <p class="cap">“Crowds applaud and shout.”</p>
-    <audio controls preload="none" src="audio/ex3.mp3"></audio>
-    <div class="missing">Audio for this example will be added soon.</div>
+    <div class="noaudio">Audio not shared: this clip comes from YouTube (AudioSet), which can't be republished.</div>
     <div class="pair">
-      <figure><img src="images/ex3_caption.jpg" alt="Image drawn from the caption: a cheering crowd" loading="lazy"><figcaption>From the caption</figcaption></figure>
-      <figure class="ours"><img src="images/ex3_sound.jpg" alt="Image drawn from the sound: a cheering crowd" loading="lazy"><figcaption>From the sound only</figcaption></figure>
+      <figure><img src="images/ex3_caption.jpg" alt="Image drawn from the caption: a cheering crowd" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>19.2</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/ex3_sound.jpg" alt="Image drawn from the sound: a cheering crowd" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>16.7</b></span></figcaption></figure>
     </div>
     <p class="note">A close match.</p>
   </article>
-
   <article class="ex">
-    <div class="num">EXAMPLE 4</div>
+    <div class="num">EXAMPLE 18</div>
     <p class="cap">“A blender and mechanisms can be heard in a small room.”</p>
-    <audio controls preload="none" src="audio/ex4.mp3"></audio>
-    <div class="missing">Audio for this example will be added soon.</div>
+    <div class="noaudio">Audio not shared: this clip comes from YouTube (AudioSet), which can't be republished.</div>
     <div class="pair">
-      <figure><img src="images/ex4_caption.jpg" alt="Image drawn from the caption: a blender on a kitchen counter" loading="lazy"><figcaption>From the caption</figcaption></figure>
-      <figure class="ours"><img src="images/ex4_sound.jpg" alt="Image drawn from the sound: a power drill" loading="lazy"><figcaption>From the sound only</figcaption></figure>
+      <figure><img src="images/ex4_caption.jpg" alt="Image drawn from the caption: a blender on a kitchen counter" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>22.8</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/ex4_sound.jpg" alt="Image drawn from the sound: a power drill" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>18.0</b></span></figcaption></figure>
     </div>
     <p class="note">Right kind of sound, a motor, but the wrong device: a blender and a drill sound alike.</p>
   </article>
-
   <article class="ex">
-    <div class="num">EXAMPLE 5</div>
+    <div class="num">EXAMPLE 19</div>
     <p class="cap">“Ticking is joined by male speech, breathing, clicking, and various noises.”</p>
-    <audio controls preload="none" src="audio/ex5.mp3"></audio>
-    <div class="missing">Audio for this example will be added soon.</div>
+    <div class="noaudio">Audio not shared: this clip comes from YouTube (AudioSet), which can't be republished.</div>
     <div class="pair">
-      <figure><img src="images/ex5_caption.jpg" alt="Image drawn from the caption: a man with an object at his mouth" loading="lazy"><figcaption>From the caption</figcaption></figure>
-      <figure class="ours"><img src="images/ex5_sound.jpg" alt="Image drawn from the sound: a man talking" loading="lazy"><figcaption>From the sound only</figcaption></figure>
+      <figure><img src="images/ex5_caption.jpg" alt="Image drawn from the caption: a man with an object at his mouth" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>20.2</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/ex5_sound.jpg" alt="Image drawn from the sound: a man talking" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>16.3</b></span></figcaption></figure>
     </div>
     <p class="note">It catches the main sound, a man speaking; the ticking and clicking are missing.</p>
   </article>
-
   <article class="ex">
-    <div class="num">EXAMPLE 6</div>
+    <div class="num">EXAMPLE 20</div>
     <p class="cap">“Cars are accelerating and beeping can be heard.”</p>
-    <audio controls preload="none" src="audio/ex6.mp3"></audio>
-    <div class="missing">Audio for this example will be added soon.</div>
+    <div class="noaudio">Audio not shared: this clip comes from YouTube (AudioSet), which can't be republished.</div>
     <div class="pair">
-      <figure><img src="images/ex6_caption.jpg" alt="Image drawn from the caption: a red sports car on a road" loading="lazy"><figcaption>From the caption</figcaption></figure>
-      <figure class="ours"><img src="images/ex6_sound.jpg" alt="Image drawn from the sound: a red sports car on a road" loading="lazy"><figcaption>From the sound only</figcaption></figure>
+      <figure><img src="images/ex6_caption.jpg" alt="Image drawn from the caption: a red sports car on a road" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>18.7</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/ex6_sound.jpg" alt="Image drawn from the sound: a red sports car on a road" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>17.4</b></span></figcaption></figure>
     </div>
-    <p class="note">A very close match.</p>
+    <p class="note">A very close match. Both scores are low only because the caption describes sounds, not what to see.</p>
   </article>
-
 </section>
-
 <h2>How it works</h2>
 <section class="steps">
   <div class="step"><span class="n">1</span><h3>Listen</h3>
@@ -224,7 +397,7 @@
   <p class="small">With the wrong sound, that drops to about 1 in 200, which is pure chance. So the model really uses the audio.</p>
 
   <div class="bars" role="img" aria-label="CLIP score: caption with all encoders 22.97, caption with CLIP-L only 22.28, our model from sound 17.45, wrong sound 13.89">
-    <p class="small" style="margin:0 0 2px"><b>How well each picture matches the true caption</b> (CLIP score, higher is better)</p>
+    <p class="small" style="margin:0 0 2px"><b>How well each picture matches the true caption</b> (average <a href="#score" style="color:inherit">match score</a>, higher is better)</p>
     <div class="bar"><span class="label">From the caption</span><div class="track"><div class="fill" style="width:91.9%"></div></div><span class="val">22.97</span></div>
     <div class="bar"><span class="label">Caption, one encoder</span><div class="track"><div class="fill" style="width:89.1%"></div></div><span class="val">22.28</span></div>
     <div class="bar ours"><span class="label">Our model: sound only</span><div class="track"><div class="fill" style="width:69.8%"></div></div><span class="val">17.45</span></div>
@@ -235,8 +408,24 @@
 <footer>
   <p><b>Himanshu Kumar Singh</b> and <b>Balamurugan Palaniappan</b><br>
   VersatAI Lab, Department of Industrial Engineering and Operations Research, IIT Bombay</p>
-  <p>Images generated with Stable Diffusion 3.5 Medium (Stability AI). Audio clips and captions from the WavCaps dataset.</p>
-  <!-- EDIT: add credits for the audio clips you use, e.g. "Clip 3: 'Crowd cheering' by <user>, freesound.org, CC BY 4.0" -->
+  <p>Images generated with Stable Diffusion 3.5 Medium (Stability AI). Captions from the WavCaps dataset. Match scores computed with CLIP ViT-L/14.</p>
+  <p>Sounds from Freesound, trimmed to 10 seconds and converted to MP3:</p>
+  <ul>
+    <li>Example 1: “applause organ hall” by savvah, <a href="https://freesound.org/people/savvah/sounds/325095/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Example 2: “Park Birds Streptopelia Decaocto and Different High Pitch Birds Mono.wav” by Soundholder, <a href="https://freesound.org/people/Soundholder/sounds/425377/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
+    <li>Example 3: “car door close from outside.wav” by greatsoundstube, <a href="https://freesound.org/people/greatsoundstube/sounds/629315/">freesound.org</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+    <li>Example 4: “Sweeping with Broom” by MC_Minnaar, <a href="https://freesound.org/people/MC_Minnaar/sounds/365750/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></li>
+    <li>Example 5: “Windchime soft” by Vendarro, <a href="https://freesound.org/people/Vendarro/sounds/399538/">freesound.org</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+    <li>Example 6: “gate big rusty metal door garage open heavy creak rattle.flac” by kyles, <a href="https://freesound.org/people/kyles/sounds/637583/">freesound.org</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+    <li>Example 7: “Residential Street Morning Light Traffic Trucks Pass Birds Chirp” by WavJunction.com, <a href="https://freesound.org/people/WavJunction.com/sounds/510193/">freesound.org</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+    <li>Example 8: “Ocean waves Ale stenar 2 extreme clarity.wav” by Owl, <a href="https://freesound.org/people/Owl/sounds/195292/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Example 9: “Vihar1aug20.MP3” by csengeri, <a href="https://freesound.org/people/csengeri/sounds/39861/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Example 10: “Broom - Push - Sweeping Away.wav” by R_Auten02, <a href="https://freesound.org/people/R_Auten02/sounds/167691/">freesound.org</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+    <li>Example 11: “orange_juice.wav” by simple machines, <a href="https://freesound.org/people/simple%20machines/sounds/46221/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Example 12: “Goat_Bell.wav” by UncleSigmund, <a href="https://freesound.org/people/UncleSigmund/sounds/61497/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Example 13: “impressora.m4a” by joanajojoalves, <a href="https://freesound.org/people/joanajojoalves/sounds/424801/">freesound.org</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+    <li>Example 14: “rocks and pebbles.wav” by Migaelvdw, <a href="https://freesound.org/people/Migaelvdw/sounds/543151/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a></li>
+  </ul>
 </footer>
 
 </div>

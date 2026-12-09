@@ -6,8 +6,9 @@ Live page: https://himanshu253.github.io/sound-to-scene/
 
 ## What is on the page
 
-- **From the poster** (3, on top) and **More examples from the report** (3, at the bottom): clips from AudioSet (YouTube), through WavCaps; `audio/ex1.mp3` … `ex6.mp3`.
-- **Good matches** (9) and **misses** (5): test clips from FreeSound, with audio, both images and their match scores.
+- **From the poster** (3, on top): the poster's cars, crowds and blender examples.
+- **Good matches** (11) and **misses** (6), each with audio, both images and their match scores.
+- `audio/ex1.mp3` … `ex6.mp3` are AudioSet clips (AudioSet_SL subset of WavCaps); the `good_*` and `fail_*` clips are from Freesound.
 
 The match score is the CLIP score (CLIP ViT-L/14) between each image and the clip's caption; higher means a better match.
 

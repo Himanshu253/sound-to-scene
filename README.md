@@ -22,4 +22,4 @@ The match score is the CLIP score (CLIP ViT-L/14) between each image and the cli
 
 All sounds are from freesound.org, used under CC0, CC BY 3.0/4.0 or CC BY-NC 3.0/4.0. The full list of titles, authors and licences is in the footer of `index.html`.
 
-Published with GitHub Pages (Settings → Pages → Deploy from branch `main`, folder `/`).
+Published with GitHub Pages .

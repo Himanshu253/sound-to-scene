@@ -153,11 +153,49 @@
   <p class="small" style="margin-top:10px">Compare the two scores within one example. Across examples the numbers also depend on the caption itself: a caption that describes sounds (“beeping can be heard”) scores lower even for a perfect picture.</p>
 </section>
 
+<h2>From the poster</h2>
+<p class="sub">The three examples printed on the poster.</p>
+<section class="examples">
+  <article class="ex">
+    <div class="num">EXAMPLE 1</div>
+    <p class="cap">“Cars are accelerating and beeping can be heard.”</p>
+    <audio controls preload="none" src="audio/ex6.mp3"></audio>
+    <div class="missing">Audio could not be loaded.</div>
+    <div class="pair">
+      <figure><img src="images/ex6_caption.jpg" alt="Image drawn from the caption: a red sports car on a road" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>18.7</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/ex6_sound.jpg" alt="Image drawn from the sound: a red sports car on a road" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>17.4</b></span></figcaption></figure>
+    </div>
+    <p class="note">A very close match. Both scores are low only because the caption describes sounds, not what to see.</p>
+  </article>
+  <article class="ex">
+    <div class="num">EXAMPLE 2</div>
+    <p class="cap">“Crowds applaud and shout.”</p>
+    <audio controls preload="none" src="audio/ex3.mp3"></audio>
+    <div class="missing">Audio could not be loaded.</div>
+    <div class="pair">
+      <figure><img src="images/ex3_caption.jpg" alt="Image drawn from the caption: a cheering crowd" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>19.2</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/ex3_sound.jpg" alt="Image drawn from the sound: a cheering crowd" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>16.7</b></span></figcaption></figure>
+    </div>
+    <p class="note">A close match.</p>
+  </article>
+  <article class="ex">
+    <div class="num">EXAMPLE 3</div>
+    <p class="cap">“A blender and mechanisms can be heard in a small room.”</p>
+    <audio controls preload="none" src="audio/ex4.mp3"></audio>
+    <div class="missing">Audio could not be loaded.</div>
+    <div class="pair">
+      <figure><img src="images/ex4_caption.jpg" alt="Image drawn from the caption: a blender on a kitchen counter" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>22.8</b></span></figcaption></figure>
+      <figure class="ours"><img src="images/ex4_sound.jpg" alt="Image drawn from the sound: a power drill" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>18.0</b></span></figcaption></figure>
+    </div>
+    <p class="note">Right kind of sound, a motor, but the wrong device: a blender and a drill sound alike.</p>
+  </article>
+</section>
+
 <h2>Good matches</h2>
 <p class="sub">New sounds the model never saw in training.</p>
 <section class="examples">
   <article class="ex">
-    <div class="num">EXAMPLE 1<span class="tag ok">GOOD MATCH</span></div>
+    <div class="num">EXAMPLE 4<span class="tag ok">GOOD MATCH</span></div>
     <p class="cap">“An audience is at a chamber concert.”</p>
     <audio controls preload="none" src="audio/good_00585.mp3"></audio>
     <div class="missing">Audio could not be loaded.</div>
@@ -168,7 +206,7 @@
     <p class="note">It hears applause in a hall and draws the audience, scoring even higher than the picture from the caption.</p>
   </article>
   <article class="ex">
-    <div class="num">EXAMPLE 2<span class="tag ok">GOOD MATCH</span></div>
+    <div class="num">EXAMPLE 5<span class="tag ok">GOOD MATCH</span></div>
     <p class="cap">“Different birds and insects are singing in natural environments.”</p>
     <audio controls preload="none" src="audio/good_00702.mp3"></audio>
     <div class="missing">Audio could not be loaded.</div>
@@ -179,7 +217,7 @@
     <p class="note">Birds in a tree, as heard. The insects are missing.</p>
   </article>
   <article class="ex">
-    <div class="num">EXAMPLE 3<span class="tag ok">GOOD MATCH</span></div>
+    <div class="num">EXAMPLE 6<span class="tag ok">GOOD MATCH</span></div>
     <p class="cap">“A car door is being closed from outside the car.”</p>
     <audio controls preload="none" src="audio/good_00929.mp3"></audio>
     <div class="missing">Audio could not be loaded.</div>
@@ -190,7 +228,7 @@
     <p class="note">Almost the same picture as the one from the caption.</p>
   </article>
   <article class="ex">
-    <div class="num">EXAMPLE 4<span class="tag ok">GOOD MATCH</span></div>
+    <div class="num">EXAMPLE 7<span class="tag ok">GOOD MATCH</span></div>
     <p class="cap">“A broom is sweeping a tiled floor.”</p>
     <audio controls preload="none" src="audio/good_00631.mp3"></audio>
     <div class="missing">Audio could not be loaded.</div>
@@ -201,7 +239,7 @@
     <p class="note">The broom is right; the floor came out as wood instead of tiles.</p>
   </article>
   <article class="ex">
-    <div class="num">EXAMPLE 5<span class="tag ok">GOOD MATCH</span></div>
+    <div class="num">EXAMPLE 8<span class="tag ok">GOOD MATCH</span></div>
     <p class="cap">“A metal windchime is ringing.”</p>
     <audio controls preload="none" src="audio/good_00668.mp3"></audio>
     <div class="missing">Audio could not be loaded.</div>
@@ -212,7 +250,7 @@
     <p class="note">Wind chimes, as described.</p>
   </article>
   <article class="ex">
-    <div class="num">EXAMPLE 6<span class="tag ok">GOOD MATCH</span></div>
+    <div class="num">EXAMPLE 9<span class="tag ok">GOOD MATCH</span></div>
     <p class="cap">“A big rusty metal garage door is opening with creaks and rattles.”</p>
     <audio controls preload="none" src="audio/good_00938.mp3"></audio>
     <div class="missing">Audio could not be loaded.</div>
@@ -223,7 +261,7 @@
     <p class="note">A garage door, but a clean new one: the rust and creaks don't come through.</p>
   </article>
   <article class="ex">
-    <div class="num">EXAMPLE 7<span class="tag ok">GOOD MATCH</span></div>
+    <div class="num">EXAMPLE 10<span class="tag ok">GOOD MATCH</span></div>
     <p class="cap">“Residential street with light traffic and birds chirping.”</p>
     <audio controls preload="none" src="audio/good_00811.mp3"></audio>
     <div class="missing">Audio could not be loaded.</div>
@@ -234,7 +272,7 @@
     <p class="note">A quiet residential street. The birds are missing.</p>
   </article>
   <article class="ex">
-    <div class="num">EXAMPLE 8<span class="tag ok">GOOD MATCH</span></div>
+    <div class="num">EXAMPLE 11<span class="tag ok">GOOD MATCH</span></div>
     <p class="cap">“Waves are rolling at a beach.”</p>
     <audio controls preload="none" src="audio/good_00489.mp3"></audio>
     <div class="missing">Audio could not be loaded.</div>
@@ -245,7 +283,7 @@
     <p class="note">Rolling waves, very close to the picture from the caption.</p>
   </article>
   <article class="ex">
-    <div class="num">EXAMPLE 9<span class="tag ok">GOOD MATCH</span></div>
+    <div class="num">EXAMPLE 12<span class="tag ok">GOOD MATCH</span></div>
     <p class="cap">“A severe thunderstorm is being recorded.”</p>
     <audio controls preload="none" src="audio/good_00664.mp3"></audio>
     <div class="missing">Audio could not be loaded.</div>
@@ -261,7 +299,7 @@
 <p class="sub">Clips where the picture from the sound missed. Often it hears the right <i>kind</i> of sound but picks the wrong object.</p>
 <section class="examples">
   <article class="ex fail">
-    <div class="num">EXAMPLE 10<span class="tag bad">MISS</span></div>
+    <div class="num">EXAMPLE 13<span class="tag bad">MISS</span></div>
     <p class="cap">“A broom is being pushed across a concrete surface.”</p>
     <audio controls preload="none" src="audio/fail_00449.mp3"></audio>
     <div class="missing">Audio could not be loaded.</div>
@@ -272,7 +310,7 @@
     <p class="note">A complete miss: a hand with a piece of string. Compare it with the broom on tiles above, which worked.</p>
   </article>
   <article class="ex fail">
-    <div class="num">EXAMPLE 11<span class="tag bad">MISS</span></div>
+    <div class="num">EXAMPLE 14<span class="tag bad">MISS</span></div>
     <p class="cap">“Orange juice is being made with an electric juicer.”</p>
     <audio controls preload="none" src="audio/fail_00754.mp3"></audio>
     <div class="missing">Audio could not be loaded.</div>
@@ -283,7 +321,7 @@
     <p class="note">An espresso machine: another kitchen machine with a motor, so a near miss.</p>
   </article>
   <article class="ex fail">
-    <div class="num">EXAMPLE 12<span class="tag bad">MISS</span></div>
+    <div class="num">EXAMPLE 15<span class="tag bad">MISS</span></div>
     <p class="cap">“A small brass bell is being recorded.”</p>
     <audio controls preload="none" src="audio/fail_00909.mp3"></audio>
     <div class="missing">Audio could not be loaded.</div>
@@ -294,7 +332,7 @@
     <p class="note">Clinking glasses: it heard a bright ringing tone but picked the wrong object.</p>
   </article>
   <article class="ex fail">
-    <div class="num">EXAMPLE 13<span class="tag bad">MISS</span></div>
+    <div class="num">EXAMPLE 16<span class="tag bad">MISS</span></div>
     <p class="cap">“Printing on a sheet of paper.”</p>
     <audio controls preload="none" src="audio/fail_00700.mp3"></audio>
     <div class="missing">Audio could not be loaded.</div>
@@ -305,7 +343,7 @@
     <p class="note">A car engine: the whirring of a machine comes through, the printer does not.</p>
   </article>
   <article class="ex fail">
-    <div class="num">EXAMPLE 14<span class="tag bad">MISS</span></div>
+    <div class="num">EXAMPLE 17<span class="tag bad">MISS</span></div>
     <p class="cap">“Stones are moving around on a glass table.”</p>
     <audio controls preload="none" src="audio/fail_00843.mp3"></audio>
     <div class="missing">Audio could not be loaded.</div>
@@ -318,12 +356,12 @@
 </section>
 
 <h2>More examples from the report</h2>
-<p class="sub">Pictures only: these clips come from YouTube, so their audio is not shared here.</p>
 <section class="examples">
   <article class="ex">
-    <div class="num">EXAMPLE 15</div>
+    <div class="num">EXAMPLE 18</div>
     <p class="cap">“Music, choir, and ticking sounds are heard.”</p>
-    <div class="noaudio">Audio not shared: this clip comes from YouTube (AudioSet), which can't be republished.</div>
+    <audio controls preload="none" src="audio/ex1.mp3"></audio>
+    <div class="missing">Audio could not be loaded.</div>
     <div class="pair">
       <figure><img src="images/ex1_caption.jpg" alt="Image drawn from the caption: a concert hall with a pipe organ and audience" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>21.6</b></span></figcaption></figure>
       <figure class="ours"><img src="images/ex1_sound.jpg" alt="Image drawn from the sound: musicians playing string instruments" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>18.7</b></span></figcaption></figure>
@@ -331,9 +369,10 @@
     <p class="note">It hears live music; the choir and the ticking are missed.</p>
   </article>
   <article class="ex">
-    <div class="num">EXAMPLE 16</div>
+    <div class="num">EXAMPLE 19</div>
     <p class="cap">“A duck hunter is using a duck call in the wilderness with bird sounds in the background.”</p>
-    <div class="noaudio">Audio not shared: this clip comes from YouTube (AudioSet), which can't be republished.</div>
+    <audio controls preload="none" src="audio/ex2.mp3"></audio>
+    <div class="missing">Audio could not be loaded.</div>
     <div class="pair">
       <figure><img src="images/ex2_caption.jpg" alt="Image drawn from the caption: a hunter in camouflage blowing a duck call" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>27.4</b></span></figcaption></figure>
       <figure class="ours"><img src="images/ex2_sound.jpg" alt="Image drawn from the sound: a game bird standing on the ground" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>17.6</b></span></figcaption></figure>
@@ -341,44 +380,15 @@
     <p class="note">A duck call imitates a duck, so the clip mostly sounds like birds. The model drew the bird and missed the hunter.</p>
   </article>
   <article class="ex">
-    <div class="num">EXAMPLE 17</div>
-    <p class="cap">“Crowds applaud and shout.”</p>
-    <div class="noaudio">Audio not shared: this clip comes from YouTube (AudioSet), which can't be republished.</div>
-    <div class="pair">
-      <figure><img src="images/ex3_caption.jpg" alt="Image drawn from the caption: a cheering crowd" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>19.2</b></span></figcaption></figure>
-      <figure class="ours"><img src="images/ex3_sound.jpg" alt="Image drawn from the sound: a cheering crowd" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>16.7</b></span></figcaption></figure>
-    </div>
-    <p class="note">A close match.</p>
-  </article>
-  <article class="ex">
-    <div class="num">EXAMPLE 18</div>
-    <p class="cap">“A blender and mechanisms can be heard in a small room.”</p>
-    <div class="noaudio">Audio not shared: this clip comes from YouTube (AudioSet), which can't be republished.</div>
-    <div class="pair">
-      <figure><img src="images/ex4_caption.jpg" alt="Image drawn from the caption: a blender on a kitchen counter" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>22.8</b></span></figcaption></figure>
-      <figure class="ours"><img src="images/ex4_sound.jpg" alt="Image drawn from the sound: a power drill" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>18.0</b></span></figcaption></figure>
-    </div>
-    <p class="note">Right kind of sound, a motor, but the wrong device: a blender and a drill sound alike.</p>
-  </article>
-  <article class="ex">
-    <div class="num">EXAMPLE 19</div>
+    <div class="num">EXAMPLE 20</div>
     <p class="cap">“Ticking is joined by male speech, breathing, clicking, and various noises.”</p>
-    <div class="noaudio">Audio not shared: this clip comes from YouTube (AudioSet), which can't be republished.</div>
+    <audio controls preload="none" src="audio/ex5.mp3"></audio>
+    <div class="missing">Audio could not be loaded.</div>
     <div class="pair">
       <figure><img src="images/ex5_caption.jpg" alt="Image drawn from the caption: a man with an object at his mouth" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>20.2</b></span></figcaption></figure>
       <figure class="ours"><img src="images/ex5_sound.jpg" alt="Image drawn from the sound: a man talking" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>16.3</b></span></figcaption></figure>
     </div>
     <p class="note">It catches the main sound, a man speaking; the ticking and clicking are missing.</p>
-  </article>
-  <article class="ex">
-    <div class="num">EXAMPLE 20</div>
-    <p class="cap">“Cars are accelerating and beeping can be heard.”</p>
-    <div class="noaudio">Audio not shared: this clip comes from YouTube (AudioSet), which can't be republished.</div>
-    <div class="pair">
-      <figure><img src="images/ex6_caption.jpg" alt="Image drawn from the caption: a red sports car on a road" loading="lazy"><figcaption>From the caption<span class="sc">Match score <b>18.7</b></span></figcaption></figure>
-      <figure class="ours"><img src="images/ex6_sound.jpg" alt="Image drawn from the sound: a red sports car on a road" loading="lazy"><figcaption>From the sound only<span class="sc">Match score <b>17.4</b></span></figcaption></figure>
-    </div>
-    <p class="note">A very close match. Both scores are low only because the caption describes sounds, not what to see.</p>
   </article>
 </section>
 <h2>How it works</h2>
@@ -409,22 +419,22 @@
   <p><b>Himanshu Kumar Singh</b> and <b>Balamurugan Palaniappan</b><br>
   VersatAI Lab, Department of Industrial Engineering and Operations Research, IIT Bombay</p>
   <p>Images generated with Stable Diffusion 3.5 Medium (Stability AI). Captions from the WavCaps dataset. Match scores computed with CLIP ViT-L/14.</p>
-  <p>Sounds from Freesound, trimmed to 10 seconds and converted to MP3:</p>
+  <p>Examples 1–3 and 18–20: clips from AudioSet (YouTube), through the WavCaps dataset. All other sounds are from Freesound, trimmed to 10 seconds and converted to MP3:</p>
   <ul>
-    <li>Example 1: “applause organ hall” by savvah, <a href="https://freesound.org/people/savvah/sounds/325095/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
-    <li>Example 2: “Park Birds Streptopelia Decaocto and Different High Pitch Birds Mono.wav” by Soundholder, <a href="https://freesound.org/people/Soundholder/sounds/425377/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
-    <li>Example 3: “car door close from outside.wav” by greatsoundstube, <a href="https://freesound.org/people/greatsoundstube/sounds/629315/">freesound.org</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
-    <li>Example 4: “Sweeping with Broom” by MC_Minnaar, <a href="https://freesound.org/people/MC_Minnaar/sounds/365750/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></li>
-    <li>Example 5: “Windchime soft” by Vendarro, <a href="https://freesound.org/people/Vendarro/sounds/399538/">freesound.org</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
-    <li>Example 6: “gate big rusty metal door garage open heavy creak rattle.flac” by kyles, <a href="https://freesound.org/people/kyles/sounds/637583/">freesound.org</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
-    <li>Example 7: “Residential Street Morning Light Traffic Trucks Pass Birds Chirp” by WavJunction.com, <a href="https://freesound.org/people/WavJunction.com/sounds/510193/">freesound.org</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
-    <li>Example 8: “Ocean waves Ale stenar 2 extreme clarity.wav” by Owl, <a href="https://freesound.org/people/Owl/sounds/195292/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
-    <li>Example 9: “Vihar1aug20.MP3” by csengeri, <a href="https://freesound.org/people/csengeri/sounds/39861/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
-    <li>Example 10: “Broom - Push - Sweeping Away.wav” by R_Auten02, <a href="https://freesound.org/people/R_Auten02/sounds/167691/">freesound.org</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
-    <li>Example 11: “orange_juice.wav” by simple machines, <a href="https://freesound.org/people/simple%20machines/sounds/46221/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
-    <li>Example 12: “Goat_Bell.wav” by UncleSigmund, <a href="https://freesound.org/people/UncleSigmund/sounds/61497/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
-    <li>Example 13: “impressora.m4a” by joanajojoalves, <a href="https://freesound.org/people/joanajojoalves/sounds/424801/">freesound.org</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
-    <li>Example 14: “rocks and pebbles.wav” by Migaelvdw, <a href="https://freesound.org/people/Migaelvdw/sounds/543151/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a></li>
+    <li>Example 4: “applause organ hall” by savvah, <a href="https://freesound.org/people/savvah/sounds/325095/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Example 5: “Park Birds Streptopelia Decaocto and Different High Pitch Birds Mono.wav” by Soundholder, <a href="https://freesound.org/people/Soundholder/sounds/425377/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
+    <li>Example 6: “car door close from outside.wav” by greatsoundstube, <a href="https://freesound.org/people/greatsoundstube/sounds/629315/">freesound.org</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+    <li>Example 7: “Sweeping with Broom” by MC_Minnaar, <a href="https://freesound.org/people/MC_Minnaar/sounds/365750/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></li>
+    <li>Example 8: “Windchime soft” by Vendarro, <a href="https://freesound.org/people/Vendarro/sounds/399538/">freesound.org</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+    <li>Example 9: “gate big rusty metal door garage open heavy creak rattle.flac” by kyles, <a href="https://freesound.org/people/kyles/sounds/637583/">freesound.org</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+    <li>Example 10: “Residential Street Morning Light Traffic Trucks Pass Birds Chirp” by WavJunction.com, <a href="https://freesound.org/people/WavJunction.com/sounds/510193/">freesound.org</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+    <li>Example 11: “Ocean waves Ale stenar 2 extreme clarity.wav” by Owl, <a href="https://freesound.org/people/Owl/sounds/195292/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Example 12: “Vihar1aug20.MP3” by csengeri, <a href="https://freesound.org/people/csengeri/sounds/39861/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Example 13: “Broom - Push - Sweeping Away.wav” by R_Auten02, <a href="https://freesound.org/people/R_Auten02/sounds/167691/">freesound.org</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+    <li>Example 14: “orange_juice.wav” by simple machines, <a href="https://freesound.org/people/simple%20machines/sounds/46221/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Example 15: “Goat_Bell.wav” by UncleSigmund, <a href="https://freesound.org/people/UncleSigmund/sounds/61497/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Example 16: “impressora.m4a” by joanajojoalves, <a href="https://freesound.org/people/joanajojoalves/sounds/424801/">freesound.org</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+    <li>Example 17: “rocks and pebbles.wav” by Migaelvdw, <a href="https://freesound.org/people/Migaelvdw/sounds/543151/">freesound.org</a>, <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a></li>
   </ul>
 </footer>
 

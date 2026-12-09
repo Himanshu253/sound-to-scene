@@ -6,8 +6,8 @@ Live page: https://himanshu253.github.io/sound-to-scene/
 
 ## What is on the page
 
+- **From the poster** (3, on top) and **More examples from the report** (3, at the bottom): clips from AudioSet (YouTube), through WavCaps; `audio/ex1.mp3` … `ex6.mp3`.
 - **Good matches** (9) and **misses** (5): test clips from FreeSound, with audio, both images and their match scores.
-- **More examples from the report** (6): images only. These clips come from AudioSet (YouTube), so their audio is not published.
 
 The match score is the CLIP score (CLIP ViT-L/14) between each image and the clip's caption; higher means a better match.
 
@@ -20,6 +20,6 @@ The match score is the CLIP score (CLIP ViT-L/14) between each image and the cli
 
 ## Audio credits
 
-All sounds are from freesound.org, used under CC0, CC BY 3.0/4.0 or CC BY-NC 3.0/4.0. The full list of titles, authors and licences is in the footer of `index.html`.
+The FreeSound sounds are used under CC0, CC BY 3.0/4.0 or CC BY-NC 3.0/4.0. The full list of titles, authors and licences is in the footer of `index.html`.
 
-Published with GitHub Pages .
+Published with GitHub Pages (Settings → Pages → Deploy from branch `main`, folder `/`).
